@@ -1,25 +1,29 @@
-import logo from './logo.svg';
-import './App.css';
+import { useState } from "react";
 
-function App() {
+export default function App() {
+  const [tasks, setTasks] = useState([]);
+
+  function addTaskFromEvent(e) {
+    e.preventDefault(); // stop page reload
+    const newtask = e.target.elements.task.value.trim();
+    if (newtask === "") return;
+    setTasks([...tasks, newtask]); //adding newtask to the tasks object
+    e.target.reset(); // clear input
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <form onSubmit={addTaskFromEvent}>
+        <label for="name">Task :</label>
+        <input id="name" name="task" />
+        <button type="submit">Add Task</button>
+      </form>
+
+      <ul>
+        {tasks.map((task, index) => (
+          <li key={index}>{task}</li>
+        ))}
+      </ul>
     </div>
   );
 }
-
-export default App;
